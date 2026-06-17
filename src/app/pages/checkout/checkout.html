@@ -1,0 +1,208 @@
+<div class="checkout-page">
+
+  <!-- HEADER -->
+  <header class="ck-header">
+    <button class="btn-back" (click)="voltar()" aria-label="Voltar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="ck-titulo">{{ step === 'pagamento' ? 'Pagamento' : 'Endereço de Entrega' }}</span>
+    <span></span>
+  </header>
+
+  <!-- STEPS INDICATOR -->
+  <div class="steps">
+    <div class="step-item" [class.ativo]="step === 'pagamento'" [class.feito]="step === 'endereco'">
+      <div class="step-dot">
+        <svg *ngIf="step === 'endereco'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        <span *ngIf="step === 'pagamento'">1</span>
+      </div>
+      <span>Pagamento</span>
+    </div>
+    <div class="step-linha"></div>
+    <div class="step-item" [class.ativo]="step === 'endereco'">
+      <div class="step-dot"><span>2</span></div>
+      <span>Endereço</span>
+    </div>
+  </div>
+
+  <!-- RESUMO DO PEDIDO -->
+  <div class="resumo-card">
+    <div class="resumo-row" *ngFor="let i of itens">
+      <span>{{ i.quantidade }}x {{ i.produto.nome }}</span>
+      <span>R$ {{ (i.produto.preco * i.quantidade).toFixed(2).replace('.', ',') }}</span>
+    </div>
+    <div class="resumo-divider"></div>
+    <div class="resumo-total">
+      <span>Valor total do pedido</span>
+      <span class="total-val">R$ {{ total.toFixed(2).replace('.', ',') }}</span>
+    </div>
+  </div>
+
+  <!-- ── STEP 1: PAGAMENTO ── -->
+  <ng-container *ngIf="step === 'pagamento'">
+
+    <h2 class="secao-titulo">Método de Pagamento</h2>
+
+    <div class="metodos">
+      <button class="metodo-btn" [class.ativo]="metodo === 'pix'" (click)="selecionarMetodo('pix')">
+        <div class="metodo-icone">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l4-4 4 4"/><path d="M4 17l4 4 4-4"/><path d="M20 7l-4-4-4 4"/><path d="M20 17l-4 4-4-4"/></svg>
+        </div>
+        <div class="metodo-info">
+          <span class="metodo-nome">PIX</span>
+          <span class="metodo-sub">Pagamento instantâneo</span>
+        </div>
+        <div class="metodo-check" *ngIf="metodo === 'pix'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </button>
+
+      <button class="metodo-btn" [class.ativo]="metodo === 'cartao'" (click)="selecionarMetodo('cartao')">
+        <div class="metodo-icone">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="metodo-info">
+          <span class="metodo-nome">Cartão de Crédito</span>
+          <span class="metodo-sub">Visa, Mastercard, Elo</span>
+        </div>
+        <div class="metodo-check" *ngIf="metodo === 'cartao'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </button>
+    </div>
+
+    <!-- PIX -->
+    <div class="pix-area" *ngIf="metodo === 'pix'">
+      <div class="pix-qr">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-label="QR Code PIX">
+          <rect width="120" height="120" fill="#fff" rx="8"/>
+          <rect x="10" y="10" width="40" height="40" rx="4" fill="#111"/>
+          <rect x="16" y="16" width="28" height="28" rx="2" fill="#fff"/>
+          <rect x="22" y="22" width="16" height="16" fill="#111"/>
+          <rect x="70" y="10" width="40" height="40" rx="4" fill="#111"/>
+          <rect x="76" y="16" width="28" height="28" rx="2" fill="#fff"/>
+          <rect x="82" y="22" width="16" height="16" fill="#111"/>
+          <rect x="10" y="70" width="40" height="40" rx="4" fill="#111"/>
+          <rect x="16" y="76" width="28" height="28" rx="2" fill="#fff"/>
+          <rect x="22" y="82" width="16" height="16" fill="#111"/>
+          <rect x="55" y="55" width="10" height="10" fill="#111"/>
+          <rect x="70" y="55" width="10" height="10" fill="#111"/>
+          <rect x="85" y="55" width="10" height="10" fill="#111"/>
+          <rect x="100" y="55" width="10" height="10" fill="#111"/>
+          <rect x="55" y="70" width="10" height="10" fill="#111"/>
+          <rect x="85" y="70" width="10" height="10" fill="#111"/>
+          <rect x="55" y="85" width="10" height="10" fill="#111"/>
+          <rect x="70" y="85" width="10" height="10" fill="#111"/>
+          <rect x="100" y="85" width="10" height="10" fill="#111"/>
+          <rect x="55" y="100" width="10" height="10" fill="#111"/>
+          <rect x="85" y="100" width="10" height="10" fill="#111"/>
+          <rect x="100" y="100" width="10" height="10" fill="#111"/>
+        </svg>
+      </div>
+      <p class="pix-chave">Chave PIX: <strong>{{ pixChave }}</strong></p>
+      <button class="btn-copiar" (click)="copiarPix()">
+        {{ pixCopiado ? 'Copiado!' : 'Copiar código PIX' }}
+      </button>
+      <p class="pix-aviso">O pedido será confirmado após o pagamento</p>
+    </div>
+
+    <!-- CARTÃO -->
+    <div class="cartao-form" *ngIf="metodo === 'cartao'">
+      <h3 class="secao-titulo">Dados do Cartão</h3>
+
+      <div class="campo">
+        <label class="campo-label">Número do Cartão</label>
+        <input class="campo-input" type="tel" inputmode="numeric" placeholder="0000 0000 0000 0000"
+          [value]="cartaoNumero" (input)="formatarCartao($event)" maxlength="19"/>
+      </div>
+
+      <div class="campo">
+        <label class="campo-label">Nome no Cartão</label>
+        <input class="campo-input" type="text" placeholder="NOME IMPRESSO NO CARTÃO"
+          [(ngModel)]="cartaoNome" style="text-transform:uppercase"/>
+      </div>
+
+      <div class="campos-row">
+        <div class="campo">
+          <label class="campo-label">Validade</label>
+          <input class="campo-input" type="tel" inputmode="numeric" placeholder="MM/AA"
+            [value]="cartaoValidade" (input)="formatarValidade($event)" maxlength="5"/>
+        </div>
+        <div class="campo">
+          <label class="campo-label">CVV</label>
+          <input class="campo-input" type="tel" inputmode="numeric" placeholder="123"
+            [(ngModel)]="cartaoCvv" maxlength="4"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="ck-footer">
+      <button class="btn-avancar" (click)="avancarParaEndereco()" [disabled]="!pagamentoValido">
+        Continuar para Endereço
+      </button>
+    </div>
+
+  </ng-container>
+
+  <!-- ── STEP 2: ENDEREÇO ── -->
+  <ng-container *ngIf="step === 'endereco'">
+
+    <div class="endereco-icone">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+    <h2 class="endereco-titulo">Onde vamos entregar?</h2>
+    <p class="endereco-sub">Preencha os dados do endereço para receber seu pedido</p>
+
+    <div class="campo">
+      <label class="campo-label">CEP</label>
+      <div class="campo-wrap">
+        <input class="campo-input" type="tel" inputmode="numeric" placeholder="00000-000"
+          [value]="cep" (input)="formatarCep($event)" maxlength="9"/>
+        <div class="campo-loading" *ngIf="buscandoCep">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2" class="spin"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+      </div>
+      <p class="campo-erro" *ngIf="cepErro">{{ cepErro }}</p>
+    </div>
+
+    <div class="campo">
+      <label class="campo-label">Rua</label>
+      <input class="campo-input" type="text" placeholder="Nome da rua" [(ngModel)]="rua"/>
+    </div>
+
+    <div class="campos-row">
+      <div class="campo">
+        <label class="campo-label">Número</label>
+        <input class="campo-input" type="text" placeholder="123" [(ngModel)]="numero"/>
+      </div>
+      <div class="campo">
+        <label class="campo-label">Complemento</label>
+        <input class="campo-input" type="text" placeholder="Apto 45" [(ngModel)]="complemento"/>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label class="campo-label">Bairro</label>
+      <input class="campo-input" type="text" placeholder="Nome do bairro" [(ngModel)]="bairro"/>
+    </div>
+
+    <div class="campos-row">
+      <div class="campo">
+        <label class="campo-label">Cidade</label>
+        <input class="campo-input" type="text" placeholder="São Paulo" [(ngModel)]="cidade"/>
+      </div>
+      <div class="campo">
+        <label class="campo-label">Estado</label>
+        <input class="campo-input" type="text" placeholder="SP" [(ngModel)]="estado" maxlength="2"/>
+      </div>
+    </div>
+
+    <div class="ck-footer">
+      <button class="btn-avancar" (click)="confirmarPedido()" [disabled]="!enderecoValido">
+        Confirmar Pedido
+      </button>
+    </div>
+
+  </ng-container>
+
+</div>

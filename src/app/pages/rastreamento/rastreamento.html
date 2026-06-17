@@ -1,0 +1,133 @@
+<div class="rast-page">
+
+  <header class="rast-header">
+    <button class="btn-back" (click)="voltar()" aria-label="Voltar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="rast-logo">QuickChef</span>
+    <span></span>
+  </header>
+
+  <ng-container *ngIf="pedido">
+
+    <div class="confirmado-titulo">
+      <h1>Pedido Confirmado!</h1>
+      <p>Acompanhe o status da sua entrega</p>
+    </div>
+
+    <!-- RESUMO -->
+    <section class="card">
+      <div class="resumo-row">
+        <span class="resumo-label">Total do Pedido</span>
+        <span class="resumo-valor">R$ {{ pedido.total.toFixed(2).replace('.', ',') }}</span>
+      </div>
+      <div class="resumo-divider"></div>
+      <div class="resumo-label-sm">Entregar para</div>
+      <div class="resumo-dado">{{ pedido.itens[0]?.produto?.nome ? 'Usuário' : 'Usuário' }} Google</div>
+      <div class="resumo-label-sm" style="margin-top:8px">Endereço de entrega</div>
+      <div class="resumo-dado muted">{{ pedido.endereco }}</div>
+      <div class="resumo-label-sm" style="margin-top:8px">Itens do pedido</div>
+      <div class="resumo-item" *ngFor="let i of pedido.itens">
+        <span>{{ i.quantidade }}x {{ i.produto.nome }}</span>
+        <span>R$ {{ (i.produto.preco * i.quantidade).toFixed(2).replace('.', ',') }}</span>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="card">
+      <h2 class="card-titulo">Status do Pedido</h2>
+      <div class="timeline">
+        <div class="tl-item" *ngFor="let s of statusFluxo" [class.tl-ativo]="isAtivo(s)" [class.tl-feito]="isConcluido(s)">
+          <div class="tl-dot-wrap">
+            <div class="tl-dot">
+              <svg *ngIf="isConcluido(s)" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="tl-linha" *ngIf="s !== 'Entregue'"></div>
+          </div>
+          <div class="tl-info">
+            <span class="tl-status">{{ s }}</span>
+            <span class="tl-desc tl-em-andamento" *ngIf="isAtivo(s)">Em andamento</span>
+            <span class="tl-desc" *ngIf="isConcluido(s)">Concluído</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTREGADOR -->
+    <section class="card entregador-card" *ngIf="pedido.status === 'Em Entrega' || pedido.status === 'Entregue'">
+      <div class="entregador-info">
+        <div class="entregador-avatar">CS</div>
+        <div>
+          <p class="entregador-nome">Carlos Silva</p>
+          <p class="entregador-avaliacao">⭐ 4.8 · 234 entregas</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMPO ESTIMADO -->
+    <section class="card tempo-card" *ngIf="pedido.status !== 'Entregue'">
+      <div class="tempo-info">
+        <div>
+          <p class="tempo-label">Tempo estimado de entrega</p>
+          <p class="tempo-valor">30–40 min</p>
+        </div>
+        <div class="tempo-icone">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTÃO CONFIRMAR ENTREGA -->
+    <div class="acoes" *ngIf="pedido.status === 'Em Entrega'">
+      <button class="btn-confirmar" (click)="confirmarEntrega()">
+        Confirmar entrega recebida
+      </button>
+    </div>
+
+    <!-- BOTÃO VOLTAR -->
+    <div class="acoes" *ngIf="pedido.status !== 'Em Entrega' && pedido.status !== 'Entregue'">
+      <button class="btn-voltar-inicio" (click)="voltar()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Voltar para Início
+      </button>
+    </div>
+
+  </ng-container>
+
+</div>
+
+<!-- MODAL AVALIAÇÃO -->
+<div class="overlay" *ngIf="avaliacaoAberta" role="dialog" aria-modal="true">
+  <div class="aval-modal">
+
+    <div *ngIf="!avaliacaoEnviada">
+      <h2 class="aval-titulo">Pedido entregue!</h2>
+      <p class="aval-sub">Como foi sua experiência?</p>
+
+      <div class="estrelas" role="group" aria-label="Avaliação">
+        <button
+          *ngFor="let n of [1,2,3,4,5]"
+          class="estrela-btn"
+          [class.ativa]="n <= (estrelasHover || estrelasSelecionadas)"
+          (click)="selecionarEstrela(n)"
+          (mouseenter)="hoverEstrela(n)"
+          (mouseleave)="sairHover()"
+          [attr.aria-label]="n + ' estrelas'">
+          ★
+        </button>
+      </div>
+
+      <button class="btn-aval" [disabled]="!estrelasSelecionadas" (click)="enviarAvaliacao()">
+        Enviar avaliação
+      </button>
+      <button class="btn-pular" (click)="enviarAvaliacao()">Pular</button>
+    </div>
+
+    <div *ngIf="avaliacaoEnviada" class="aval-obrigado">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4caf50" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="20 6 9 17 4 12"/></svg>
+      <p>Obrigado pela avaliação!</p>
+      <span>Redirecionando...</span>
+    </div>
+
+  </div>
+</div>

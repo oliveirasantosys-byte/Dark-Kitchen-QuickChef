@@ -1,0 +1,43 @@
+<div class="app-shell">
+  <header class="page-header"><h1>Perfil</h1></header>
+
+  <div class="perfil-usuario" *ngIf="usuario; else semLogin">
+    <div class="user-avatar">{{ usuario.nome.charAt(0) }}</div>
+    <div>
+      <p class="user-nome">{{ usuario.nome }}</p>
+      <p class="user-email">{{ usuario.email }}</p>
+    </div>
+  </div>
+
+  <ng-template #semLogin>
+    <div class="sem-login">
+      <p>Você não está logado</p>
+      <button class="btn-login" (click)="navegar('/login')">Entrar</button>
+    </div>
+  </ng-template>
+
+  <div class="stats-row" *ngIf="usuario">
+    <div class="stat-item"><span class="stat-num">48</span><span class="stat-lbl">Pedidos</span></div>
+    <div class="stat-item"><span class="stat-num">12</span><span class="stat-lbl">Favoritos</span></div>
+    <div class="stat-item"><span class="stat-num accent">R$ 850</span><span class="stat-lbl">Gasto Total</span></div>
+  </div>
+
+  <div class="menu-lista">
+    <button class="menu-item"><div class="menu-icon" style="background:rgba(224,123,57,.15)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="menu-txt"><span>Endereços Salvos</span><span class="menu-sub">Gerencie seus endereços</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a8390" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+    <button class="menu-item"><div class="menu-icon" style="background:rgba(76,175,80,.15)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4caf50" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="menu-txt"><span>Formas de Pagamento</span><span class="menu-sub">Cartões e métodos</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a8390" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+    <button class="menu-item"><div class="menu-icon" style="background:rgba(33,150,243,.15)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2196f3" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg></div><div class="menu-txt"><span>Notificações</span><span class="menu-sub">Preferências de avisos</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a8390" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+    <button class="menu-item"><div class="menu-icon" style="background:rgba(233,30,99,.15)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e91e63" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div class="menu-txt"><span>Favoritos</span><span class="menu-sub">Seus pratos preferidos</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a8390" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+
+    <button class="menu-item menu-item--sair" (click)="sair()" *ngIf="usuario">
+      <div class="menu-icon" style="background:rgba(192,57,43,.15)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e57373" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+      <div class="menu-txt"><span class="sair-txt">Sair</span><span class="menu-sub">Desconectar da conta</span></div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a8390" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn" (click)="navegar('/home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Início</span></button>
+    <button class="nav-btn" (click)="navegar('/pedidos')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/></svg><span>Pedidos</span></button>
+    <button class="nav-btn nav-btn--ativo" (click)="navegar('/perfil')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Perfil</span></button>
+  </nav>
+</div>

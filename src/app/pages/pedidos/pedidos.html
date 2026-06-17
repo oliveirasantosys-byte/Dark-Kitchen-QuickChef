@@ -1,0 +1,56 @@
+<div class="app-shell">
+  <header class="page-header">
+    <h1>Meus Pedidos</h1>
+    <p class="page-sub">Acompanhe seus pedidos aqui</p>
+  </header>
+
+  <main class="pedidos-lista">
+    <div class="pedido-vazio" *ngIf="pedidos.length === 0">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4a5260" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/></svg>
+      <p>Nenhum pedido ainda</p>
+    </div>
+
+    <article class="pedido-card" *ngFor="let p of pedidos">
+      <div class="pc-head">
+        <div>
+          <span class="pc-id">{{ p.id }}</span>
+          <span class="pc-data">{{ p.data | date:'dd MMM yyyy':'':'pt-BR' }}</span>
+        </div>
+        <span class="pc-status" [ngClass]="getStatusClass(p.status)">{{ p.status }}</span>
+      </div>
+
+      <div class="pc-itens">
+        <div class="pc-item" *ngFor="let i of p.itens">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7a8390" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          {{ i.produto.nome }} x{{ i.quantidade }}
+        </div>
+      </div>
+
+      <div class="pc-footer">
+        <div>
+          <span class="pc-total-label">Total</span>
+          <span class="pc-total">R$ {{ p.total.toFixed(2).replace('.', ',') }}</span>
+        </div>
+        <button *ngIf="p.status === 'Em Entrega' || p.status === 'Preparando' || p.status === 'Aguardando'"
+          class="btn-rastrear" (click)="rastrear(p)">
+          Rastrear
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn" (click)="navegar('/home')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Início</span>
+    </button>
+    <button class="nav-btn nav-btn--ativo" (click)="navegar('/pedidos')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/></svg>
+      <span>Pedidos</span>
+    </button>
+    <button class="nav-btn" (click)="navegar('/perfil')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Perfil</span>
+    </button>
+  </nav>
+</div>
